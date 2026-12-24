@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fatih Yaka’nın Expo, React Native ve Supabase ile geliştirdiği fabrika bakım ve arıza yönetimi uygulaması.">
+<title>Fabrika Bakım ve Arıza Yönetimi | Fatih Yaka</title>
+<style>
+:root{color-scheme:light;--paper:#f5f3ef;--navy:#142c44;--text:#192c3c;--muted:#4f6070;--edge:#d4ddd9;--mint:#d9f0e5;--green:#145b43}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1rem/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit}
+a:focus-visible{outline:3px solid #d3a24a;outline-offset:5px}
+.wrap{width:min(1120px, calc(100% - 40px));margin-inline:auto}
+header{background:var(--navy);color:#fff}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid #ffffff32}
+nav a{font-weight:650;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(28px,6vw,86px);align-items:center;padding:clamp(44px,8vw,104px) 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.2rem,5vw,4.65rem);line-height:1.04;letter-spacing:-.055em}
+h2{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.15;letter-spacing:-.035em}
+h3{font-size:1.12rem;line-height:1.25}
+.intro{margin-top:22px;max-width:47ch;color:#d6e4ed;font-size:1.1rem}
+.jump{display:inline-block;margin-top:24px;padding:9px 15px;border-radius:8px;background:var(--mint);color:#153829;font-weight:700;text-decoration:none}
+.preview{margin:0;background:#f9fbfa;color:var(--text);border-radius:17px;padding:20px;box-shadow:0 20px 50px #0817254d}
+.preview figcaption{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--edge)}
+.ticket:last-child{border-bottom:0;padding-bottom:0}
+.ticket small{display:block;color:var(--muted)}
+.status{display:inline-block;border-radius:6px;padding:2px 7px;font-size:.75rem;font-weight:700;background:#e5edf7;color:#254767}
+.status.wait{background:#f7ebd1;color:#664607}
+.status.done{background:var(--mint);color:var(--green)}
+section{padding:48px 0;border-bottom:1px solid var(--edge)}
+section>p{color:var(--muted);max-width:70ch;margin-top:14px}
+.flow{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flow li{background:#fff;border:1px solid var(--edge);border-radius:13px;padding:20px}
+.flow p{margin-top:8px;color:var(--muted)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:18px 0 0}
+.stack li{padding:4px 10px;border-radius:6px;border:1px solid var(--edge);background:#fff;font-size:.9rem}
+footer{padding:25px 0;color:var(--muted)}
+@media(max-width:710px){.hero,.flow{grid-template-columns:1fr}.hero{padding:42px 0}.preview{padding:16px}section{padding:34px 0}}
+@media(max-width:360px){.wrap{width:calc(100% - 28px)}.ticket{grid-template-columns:1fr}.status{justify-self:start}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav aria-label="Sayfa menüsü"><a href="#proje">Fatih Yaka</a><a href="#is-akisi">İş akışı</a></nav>
+<div class="hero" id="proje">
+<div>
+<h1>Fabrika Bakım ve Arıza Yönetimi</h1>
+<p class="intro">Operatörün arıza bildiriminden teknisyenin işi kapatmasına kadar bakım sürecini mobilde takip eden Android uygulaması.</p>
+<a class="jump" href="#is-akisi">Arıza akışını incele</a>
+</div>
+<figure class="preview" aria-labelledby="ornek-baslik">
+<figcaption id="ornek-baslik">Arıza takibi · temsili görünüm</figcaption>
+<div class="ticket"><div><strong>Panel kesim makinesi</strong><small>Besleme sensörü bildirimi</small></div><span class="status wait">Atama bekliyor</span></div>
+<div class="ticket"><div><strong>Kenar bantlama makinesi</strong><small>Bakım ekibine atandı</small></div><span class="status">Müdahale sürüyor</span></div>
+<div class="ticket"><div><strong>Vidalı kompresör</strong><small>Müdahale kaydı tamamlandı</small></div><span class="status done">Kapatıldı</span></div>
+</figure>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section id="is-akisi">
+<h2>Bir arıza nasıl ilerliyor?</h2>
+<ol class="flow">
+<li><h3>Operatör bildirir</h3><p>Makineyi seçip arızayı kaydeder ve kendi bildirimlerinin durumunu takip eder.</p></li>
+<li><h3>Bakım sorumlusu atar</h3><p>Yeni kayıtları inceler ve işi ilgili teknisyene yönlendirir.</p></li>
+<li><h3>Teknisyen müdahale eder</h3><p>Bildirimden ilgili kaydı açar, müdahaleyi kaydeder ve işi kapatır.</p></li>
+</ol>
+</section>
+<section aria-labelledby="teknoloji">
+<h2 id="teknoloji">Teknik yapı</h2>
+<p>Rol ve tesis bazlı erişim, planlı bakım görevleri, makine dokümanları ve Android push bildirimleri geliştirdim. Gerçek Android cihazda, kilit ekranından bildirime dokunulduğunda doğru arıza kaydının açıldığını doğruladım.</p>
+<ul class="stack" aria-label="Kullanılan teknolojiler"><li>Expo</li><li>React Native</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li><li>Firebase Cloud Messaging</li></ul>
+</section>
+</main>
+<footer class="wrap">Fatih Yaka · Proje portföyü</footer>
+</body>
+</html>
